@@ -16,7 +16,10 @@ export default function Page() {
         <div className="lx-form-header">
           <p className="lx-form-eyebrow">Contact</p>
           <h1>Book a Consultation</h1>
-          <p>Tell us about your request and we will get back to you to discuss the next steps.</p>
+          <p>
+            Tell us about your request and we will get back to you to discuss
+            the next steps.
+          </p>
         </div>
         <ol aria-label="Form progress" className="lx-stepper">
           <li aria-current="step">
@@ -47,14 +50,20 @@ export default function Page() {
               </label>
               <label>
                 Email Address <span aria-hidden="true">*</span>
-                <input autoComplete="email" name="email" required type="email" />
+                <input
+                  autoComplete="email"
+                  name="email"
+                  required
+                  type="email"
+                />
               </label>
               <label>
                 Phone Number <span className="lx-optional">(optional)</span>
                 <input autoComplete="tel" name="phone" type="tel" />
               </label>
               <label>
-                Are you contacting us as? <span className="lx-optional">(optional)</span>
+                Are you contacting us as?{" "}
+                <span className="lx-optional">(optional)</span>
                 <select name="contacting_as">
                   <option value="">Select one</option>
                   <option value="Individual">Individual</option>
@@ -75,7 +84,8 @@ export default function Page() {
           <fieldset className="lx-form-step" data-step="1" hidden>
             <legend>Services Required</legend>
             <p className="lx-field-hint">
-              Select all services relevant to your enquiry. <span aria-hidden="true">*</span>
+              Select all services relevant to your enquiry.{" "}
+              <span aria-hidden="true">*</span>
             </p>
             <div
               aria-label="Services Required"
@@ -100,15 +110,27 @@ export default function Page() {
                 <span>AML Training</span>
               </label>
               <label className="lx-option">
-                <input name="services" type="checkbox" value="Data Protection" />
+                <input
+                  name="services"
+                  type="checkbox"
+                  value="Data Protection"
+                />
                 <span>Data Protection</span>
               </label>
               <label className="lx-option">
-                <input name="services" type="checkbox" value="Regulatory gap analysis" />
+                <input
+                  name="services"
+                  type="checkbox"
+                  value="Regulatory gap analysis"
+                />
                 <span>Regulatory gap analysis</span>
               </label>
               <label className="lx-option">
-                <input name="services" type="checkbox" value="Licensing Gap Assessment" />
+                <input
+                  name="services"
+                  type="checkbox"
+                  value="Licensing Gap Assessment"
+                />
                 <span>Licensing Gap Assessment</span>
               </label>
               <label className="lx-option">
@@ -116,11 +138,19 @@ export default function Page() {
                 <span>Licensing</span>
               </label>
               <label className="lx-option">
-                <input name="services" type="checkbox" value="Bank / EMI Readiness" />
+                <input
+                  name="services"
+                  type="checkbox"
+                  value="Bank / EMI Readiness"
+                />
                 <span>Bank / EMI Readiness</span>
               </label>
               <label className="lx-option">
-                <input name="services" type="checkbox" value="Trademark Registration" />
+                <input
+                  name="services"
+                  type="checkbox"
+                  value="Trademark Registration"
+                />
                 <span>Trademark Registration</span>
               </label>
               <label className="lx-option">
@@ -147,7 +177,8 @@ export default function Page() {
           <fieldset className="lx-form-step" data-step="2" hidden>
             <legend>Request Description</legend>
             <label>
-              Please briefly describe your request <span aria-hidden="true">*</span>
+              Please briefly describe your request{" "}
+              <span aria-hidden="true">*</span>
               <textarea
                 name="description"
                 placeholder="Tell us what you need, the jurisdiction involved and any relevant deadlines."
@@ -169,22 +200,26 @@ export default function Page() {
             </label>
             <div className="lx-consents">
               <p>
-                Artlex Global LTD will use the information you provide to review and respond to your
-                enquiry, including contacting you about it. The applicable lawful basis depends on
-                the circumstances and is explained in our <a href="/privacy/">Privacy Notice</a>.
-                Please do not include sensitive documents or information in this initial enquiry.
+                Artlex Global LTD will use the information you provide to review
+                and respond to your enquiry, including contacting you about it.
+                The applicable lawful basis depends on the circumstances and is
+                explained in our <a href="/privacy/">Privacy Notice</a>. Please
+                do not include sensitive documents or information in this
+                initial enquiry.
               </p>
             </div>
             <div className="lx-form-disclaimer">
               <h2>Before you send</h2>
               <p>
-                Submission of this form does not create a client relationship, legal engagement,
-                advisory mandate or any obligation for Artlex Global LTD to accept the matter.
-                Artlex Global LTD may request additional information and may decline an enquiry
-                where legal, AML/CFT, sanctions, fraud, conflict of interest or reputational risks
-                are identified. An engagement starts only after the proposed contracting company is
-                identified and accepts the agreed scope in writing. The applicable engagement letter
-                or service agreement identifies that company.
+                Submission of this form does not create a client relationship,
+                legal engagement, advisory mandate or any obligation for Artlex
+                Global LTD to accept the matter. Artlex Global LTD may request
+                additional information and may decline an enquiry where legal,
+                AML/CFT, sanctions, fraud, conflict of interest or reputational
+                risks are identified. An engagement starts only after the
+                proposed contracting company is identified and accepts the
+                agreed scope in writing. The applicable engagement letter or
+                service agreement identifies that company.
               </p>
             </div>
             <div className="lx-step-actions">
@@ -194,13 +229,19 @@ export default function Page() {
               <button type="submit">Prepare Email Enquiry</button>
             </div>
             <p className="lx-send-note">
-              This preview opens your email application with the enquiry prepared for{" "}
-              <a href="mailto:info@lexarta.co">info@lexarta.co</a>. Send the message in your email
-              application to complete the enquiry.
+              This preview opens your email application with the enquiry
+              prepared for <a href="mailto:info@lexarta.co">info@lexarta.co</a>.
+              Send the message in your email application to complete the
+              enquiry.
             </p>
-            <p className="lx-form-error" hidden id="submission-status" role="status">
-              Your email application should open now. We cannot confirm receipt until you send the
-              email there.
+            <p
+              className="lx-form-error"
+              hidden
+              id="submission-status"
+              role="status"
+            >
+              Your email application should open now. We cannot confirm receipt
+              until you send the email there.
             </p>
           </fieldset>
         </form>

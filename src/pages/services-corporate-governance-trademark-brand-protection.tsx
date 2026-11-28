@@ -6,8 +6,7 @@ export const meta: PageMeta = {
   heading: "Trademark & Brand Protection",
   description:
     "Trademark and brand-protection advisory on clearance, strategy, documentation and coordination with qualified providers.",
-  heroImage:
-    "/images/699a60a1704b125b858f.webp",
+  heroImage: "/images/699a60a1704b125b858f.webp",
 };
 
 export default function Page() {

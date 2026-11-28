@@ -6,8 +6,7 @@ export const meta: PageMeta = {
   heading: "Banking & EMI Readiness",
   description:
     "Banking and EMI readiness advisory on an accurate, well-structured onboarding file and third-party due-diligence preparation.",
-  heroImage:
-    "/images/6b93d18a645ba01e14ad.webp",
+  heroImage: "/images/6b93d18a645ba01e14ad.webp",
 };
 
 export default function Page() {

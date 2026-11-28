@@ -6,8 +6,7 @@ export const meta: PageMeta = {
   heading: "Corporate & Governance Advisory",
   description:
     "Corporate and governance advisory on accountability, decision rights, documentation and regulatory-readiness dependencies.",
-  heroImage:
-    "/images/afe175df06950fdc5326.webp",
+  heroImage: "/images/afe175df06950fdc5326.webp",
 };
 
 export default function Page() {

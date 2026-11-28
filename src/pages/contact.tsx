@@ -20,8 +20,8 @@ export default function Page() {
                 <div className="eyebrow">Contact</div>
                 <h1>Contact</h1>
                 <p className="hero-lead">
-                  Speak with LEX ARTA about an international regulatory, legal, compliance,
-                  licensing or market-entry project.
+                  Speak with LEX ARTA about an international regulatory, legal,
+                  compliance, licensing or market-entry project.
                 </p>
                 <div className="hero-actions">
                   <a className="btn btn-primary" href="/book-a-consultation/">
@@ -43,8 +43,8 @@ export default function Page() {
           <div className="container inner">
             <strong>Tell us what you need.</strong>
             <p>
-              Share the project, relevant jurisdictions and any important deadline. We will come
-              back to you with the appropriate next step.
+              Share the project, relevant jurisdictions and any important
+              deadline. We will come back to you with the appropriate next step.
             </p>
           </div>
         </section>
@@ -54,7 +54,9 @@ export default function Page() {
               <h2>On this page</h2>
               <a href="/contact/#details">1. Contact Details</a>
               <a href="/contact/#consultation">2. Initial consultation</a>
-              <a href="/contact/#privacy">3. Privacy and Sensitive Information</a>
+              <a href="/contact/#privacy">
+                3. Privacy and Sensitive Information
+              </a>
               <a href="/contact/#complaint">4. Data Protection Complaints</a>
             </aside>
             <article>
@@ -95,7 +97,8 @@ export default function Page() {
                     <p>
                       <strong>Artlex Global LTD</strong>
                       <br />
-                      Office 2036 Fitzrovia, 60 Tottenham Court Road, London, United Kingdom
+                      Office 2036 Fitzrovia, 60 Tottenham Court Road, London,
+                      United Kingdom
                     </p>
                     <p>
                       Registered in England and Wales
@@ -122,29 +125,32 @@ export default function Page() {
                 <div className="caps">03</div>
                 <h2>Privacy and Sensitive Information</h2>
                 <p>
-                  Contact-form information may be delivered to our business email environment and
-                  retained in the website backend and CRM for enquiry handling and business
-                  administration. See the Privacy Notice for lawful bases, recipients, international
+                  Contact-form information may be delivered to our business
+                  email environment and retained in the website backend and CRM
+                  for enquiry handling and business administration. See the
+                  Privacy Notice for lawful bases, recipients, international
                   transfers and retention.
                 </p>
                 <p>
-                  Please do not submit passports, source-of-funds/source-of-wealth documents,
-                  private keys or unnecessary special-category/criminal-offence data through this
-                  general form.
+                  Please do not submit passports,
+                  source-of-funds/source-of-wealth documents, private keys or
+                  unnecessary special-category/criminal-offence data through
+                  this general form.
                 </p>
               </section>
               <section id="complaint">
                 <div className="caps">04</div>
                 <h2>Data Protection Complaints</h2>
                 <p>
-                  You can use the form above and select <strong>Data protection complaint</strong>,
-                  or email{" "}
+                  You can use the form above and select{" "}
+                  <strong>Data protection complaint</strong>, or email{" "}
                   <a href="mailto:info@lexarta.co">
                     <strong>info@lexarta.co</strong>
                   </a>
-                  . We will acknowledge receipt of a data-protection complaint, investigate it
-                  appropriately without undue delay, keep you informed where appropriate and
-                  communicate the outcome without undue delay.
+                  . We will acknowledge receipt of a data-protection complaint,
+                  investigate it appropriately without undue delay, keep you
+                  informed where appropriate and communicate the outcome without
+                  undue delay.
                 </p>
               </section>
             </article>
@@ -156,8 +162,8 @@ export default function Page() {
               <div>
                 <h2>Prefer email?</h2>
                 <p>
-                  Send your enquiry to info@lexarta.co. For sensitive documents, wait until an
-                  appropriate secure channel has been provided.
+                  Send your enquiry to info@lexarta.co. For sensitive documents,
+                  wait until an appropriate secure channel has been provided.
                 </p>
               </div>
               <div className="final-cta-actions">
