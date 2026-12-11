@@ -15,10 +15,12 @@ import {
   type LinkItem,
 } from "@/lib/html-blocks";
 import { deleteOverride, saveOverride } from "@/lib/page-overrides";
+import { listSections } from "@/lib/page-sections";
 import { pages } from "@/lib/site-content";
+import { SectionsAdmin } from "./sections-admin";
 import { PageTitle, Panel, field, useNotice } from "./ui-bits";
 
-type Tab = "text" | "links" | "images";
+type Tab = "sections" | "text" | "links" | "images";
 type LinkPatch = Partial<Pick<LinkItem, "href" | "blank">>;
 type ImagePatch = Partial<Pick<ImageItem, "src" | "alt">>;
 
@@ -45,7 +47,7 @@ export function ContentAdmin() {
   const paths = useMemo(() => Object.keys(pages).sort(), []);
   const known = useMemo(() => new Set(paths), [paths]);
   const [path, setPath] = useState("");
-  const [tab, setTab] = useState<Tab>("text");
+  const [tab, setTab] = useState<Tab>("sections");
   const [query, setQuery] = useState("");
   const [edits, setEdits] = useState<Record<number, string>>({});
   const [linkEdits, setLinkEdits] = useState<Record<number, LinkPatch>>({});
@@ -64,6 +66,10 @@ export function ContentAdmin() {
   );
   const images = useMemo(
     () => (currentHtml ? listImages(currentHtml) : []),
+    [currentHtml],
+  );
+  const sectionCount = useMemo(
+    () => (currentHtml ? listSections(currentHtml).length : 0),
     [currentHtml],
   );
   const dirty =
@@ -98,6 +104,16 @@ export function ContentAdmin() {
     await router.invalidate();
     clearEdits();
     n.ok(`${dirty} change${dirty === 1 ? "" : "s"} saved.`);
+  }
+  async function saveSections(html: string, message: string) {
+    const err = await saveOverride(path, { html });
+    if (err) {
+      n.fail(err);
+      return false;
+    }
+    await router.invalidate();
+    n.ok(message);
+    return true;
   }
   async function reset() {
     if (
@@ -155,7 +171,7 @@ export function ContentAdmin() {
     <>
       <PageTitle
         title="Page editor"
-        hint="Edit every piece of text, every link and every image of a page without touching HTML. Inline tags such as <strong> and <a> are kept in the text."
+        hint="Add, move or remove sections, and edit every piece of text, every link and every image of a page without touching HTML. Inline tags such as <strong> and <a> are kept in the text."
       />
       <Panel className="mb-5">
         <select
@@ -213,6 +229,7 @@ export function ContentAdmin() {
               {n.node}
             </div>
             <div className="flex flex-wrap items-center gap-2">
+              {tabButton("sections", "Sections", sectionCount)}
               {tabButton("text", "Text", blocks.length)}
               {tabButton("links", "Links", links.length)}
               {tabButton("images", "Images", images.length)}
@@ -225,6 +242,15 @@ export function ContentAdmin() {
               />
             </div>
           </div>
+
+          {tab === "sections" && (
+            <SectionsAdmin
+              html={currentHtml}
+              locked={dirty > 0}
+              paths={paths}
+              save={saveSections}
+            />
+          )}
 
           {tab === "text" && (
             <div className="space-y-3">

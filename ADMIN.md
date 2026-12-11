@@ -50,7 +50,13 @@ write and are git-ignored.
   an image, or delete ones no longer needed.
 - **Pages & SEO** – browser title and meta description of any page (the full raw HTML is
   tucked behind an "Advanced" toggle for developers); reset to the bundled version.
-- **Page editor** – three tabs per page, with a search box:
+- **Page editor** – four tabs per page, with a search box:
+  - **Sections** – add a new section from a template (heading and text, cards,
+    image and text, bullet list, questions and answers, call to action), choose where
+    it goes and whether it has a shaded background; move any section up or down or
+    remove it. Templates use the site's own classes, so new sections match the design
+    on desktop and mobile. Each action is saved immediately; **Reset page** restores
+    the original sections.
   - **Text** – every piece of visible text: headings, paragraphs, list items, small
     labels above headings, chips, button and card titles, prices… (each shown with its
     tag and CSS class so it is easy to recognise).
