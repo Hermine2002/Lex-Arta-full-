@@ -39,6 +39,8 @@ export type AuthSnapshot = {
   hasUsers: boolean;
   user: SafeUser | null;
   sessions: number;
+  /** True where the admin panel is switched off (e.g. on Vercel). */
+  disabled?: boolean;
 };
 
 function message(error: unknown): string {

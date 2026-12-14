@@ -248,7 +248,7 @@ export const insightArticles: readonly InsightArticle[] = [
     sources: [
       {
         label: "EBA Guidelines on ML/TF risk factors",
-        href: "https://www.eba.europa.eu/regulation-and-policy/anti-money-laundering-and-countering-financing-terrorism/guidelines-on-customer-due-diligence-and-the-factors-credit-and-financial-institutions-should-consider-when-assessing-money-laundering-and-terrorist-financing-risk",
+        href: "https://www.eba.europa.eu/sites/default/files/document_library/Publications/Guidelines/2023/EBA-GL-2023-03/1061654/Guidelines%20ML%20TF%20Risk%20Factors_conslidated.pdf.pdf",
       },
     ],
   },
@@ -299,7 +299,7 @@ export const insightArticles: readonly InsightArticle[] = [
       },
       {
         label: "European Supervisory Authorities — DORA",
-        href: "https://www.eba.europa.eu/regulation-and-policy/digital-operational-resilience",
+        href: "https://www.eba.europa.eu/activities/direct-supervision-and-oversight/digital-operational-resilience-act",
       },
     ],
   },

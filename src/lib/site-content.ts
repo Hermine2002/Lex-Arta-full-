@@ -2,6 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { registry } from "@/pages";
 import { resolveImageUrl } from "@/lib/assets";
+import { canonicalUrl } from "@/lib/sitemap";
 
 export type OriginalPage = {
   title: string;
@@ -32,20 +33,24 @@ export const pages: Record<string, OriginalPage> = Object.fromEntries(
 export function pageHead(path: string, matches?: any[]) {
   const base = pages[path];
   if (!base) return {};
-  const override = matches?.find((m) => m.routeId === "__root__")?.loaderData?.overrides?.[path];
+  const override = matches?.find((m) => m.routeId === "__root__")?.loaderData
+    ?.overrides?.[path];
   const page = {
     ...base,
     title: override?.title || base.title,
     description: override?.description || base.description,
   };
   const heroImage = page.heroImage ? resolveImageUrl(page.heroImage) : null;
+  const canonical = canonicalUrl(path);
   return {
+    ...(canonical ? { links: [{ rel: "canonical", href: canonical }] } : {}),
     meta: [
       { title: page.title },
       { name: "description", content: page.description },
       { property: "og:title", content: page.title },
       { property: "og:description", content: page.description },
       { property: "og:type", content: "website" },
+      ...(canonical ? [{ property: "og:url", content: canonical }] : []),
       { name: "twitter:card", content: "summary_large_image" },
       ...(heroImage
         ? [

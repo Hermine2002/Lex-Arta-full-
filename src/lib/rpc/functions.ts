@@ -46,6 +46,7 @@ async function rawSessionToken(): Promise<string | undefined> {
 
 /** The signed-in user for this request, or null. */
 async function currentUser(): Promise<AdminUser | null> {
+  if (adminDisabled()) return null;
   const raw = await rawSessionToken();
   if (!raw) return null;
   const hashed = await hashToken(raw);
@@ -100,6 +101,8 @@ export const submitEnquiry = createServerFn({ method: "POST" })
   .validator((input: EnquiryInput) => input)
   .handler(async ({ data }): Promise<boolean> => {
     if (!data || !data.email || !data.first_name) return false;
+    // Nowhere to keep it on this host: the form falls back to preparing an email.
+    if (adminDisabled()) return false;
     const { mutate, readStore } = await import("./store");
     const enquiry: Enquiry = {
       ...data,
@@ -129,13 +132,30 @@ export const submitEnquiry = createServerFn({ method: "POST" })
 
 // ---- Auth ---------------------------------------------------------------------
 
+/**
+ * The admin panel stores everything on local disk, which serverless hosts such as
+ * Vercel cannot keep. There it is switched off: nobody can create an account or
+ * sign in. ADMIN_DISABLED=1 switches it off anywhere; ADMIN_ENABLED=1 forces it on.
+ */
+function adminDisabled(): boolean {
+  if (process.env["ADMIN_ENABLED"] === "1") return false;
+  return (
+    process.env["ADMIN_DISABLED"] === "1" || Boolean(process.env["VERCEL"])
+  );
+}
+const DISABLED_MESSAGE =
+  "The admin panel is not available on this host. Use the server where the site is installed.";
+
 /** Setup / login state plus the current user. No auth required. */
 export const authState = createServerFn({ method: "GET" }).handler(
   async (): Promise<{
     hasUsers: boolean;
     user: SafeUser | null;
     sessions: number;
+    disabled?: boolean;
   }> => {
+    if (adminDisabled())
+      return { hasUsers: true, user: null, sessions: 0, disabled: true };
     const { readStore } = await import("./store");
     const store = await readStore();
     const user = await currentUser();
@@ -159,6 +179,7 @@ export const setupFirstAdmin = createServerFn({ method: "POST" })
   )
   .handler(
     async ({ data }): Promise<{ user: SafeUser } | { error: string }> => {
+      if (adminDisabled()) return { error: DISABLED_MESSAGE };
       const { readStore, mutate, recordAudit } = await import("./store");
       const store = await readStore();
       if (store.users.length > 0)
@@ -206,6 +227,7 @@ export const loginUser = createServerFn({ method: "POST" })
   .validator((input: { email: string; password: string }) => input)
   .handler(
     async ({ data }): Promise<{ user: SafeUser } | { error: string }> => {
+      if (adminDisabled()) return { error: DISABLED_MESSAGE };
       const email = (data.email || "").trim().toLowerCase();
       const { readStore, mutate, recordAudit } = await import("./store");
       const store = await readStore();

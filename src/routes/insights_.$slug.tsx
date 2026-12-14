@@ -2,6 +2,7 @@ import { createFileRoute, getRouteApi } from "@tanstack/react-router";
 import { InsightArticlePage } from "@/components/insight-article-page";
 import type { AdminArticle } from "@/lib/articles";
 import { resolveImageUrl } from "@/lib/assets";
+import { canonicalUrl } from "@/lib/sitemap";
 
 // Dynamic page for admin-authored articles. Bundled articles keep their own
 // static routes, which TanStack matches ahead of this `$slug` fallback.
@@ -10,7 +11,9 @@ export const Route = createFileRoute("/insights_/$slug")({
     const article = findArticle(matches, params.slug);
     if (!article) return {};
     const heroImage = article.image ? resolveImageUrl(article.image) : null;
+    const canonical = canonicalUrl(`/insights/${article.slug}`);
     return {
+      ...(canonical ? { links: [{ rel: "canonical", href: canonical }] } : {}),
       meta: [
         { title: `${article.title} | LEX ARTA` },
         { name: "description", content: article.brief },

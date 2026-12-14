@@ -13,6 +13,7 @@ import {
 export type AuthState =
   | { status: "loading" }
   | { status: "setup" }
+  | { status: "disabled" }
   | { status: "signed-out" }
   | { status: "ok"; user: SafeUser };
 
@@ -23,7 +24,8 @@ export function useAdminAuth(): AuthState {
     void getAuthSnapshot()
       .then((snap) => {
         if (!alive) return;
-        if (snap.user) setState({ status: "ok", user: snap.user });
+        if (snap.disabled) setState({ status: "disabled" });
+        else if (snap.user) setState({ status: "ok", user: snap.user });
         else if (!snap.hasUsers) setState({ status: "setup" });
         else setState({ status: "signed-out" });
       })
@@ -192,5 +194,14 @@ export function GateMessage({ state }: { state: AuthState }) {
       </Card>
     );
   if (state.status === "setup") return <SetupForm />;
+  if (state.status === "disabled")
+    return (
+      <Card>
+        <Heading
+          title="Admin panel unavailable"
+          sub="The admin panel is switched off on this host because it cannot save changes here. Use it on the server where the site is installed."
+        />
+      </Card>
+    );
   return <LoginForm />;
 }
